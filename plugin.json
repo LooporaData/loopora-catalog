@@ -1,0 +1,11 @@
+{
+  "name": "loopora-catalog",
+  "description": "Search the Loopora catalog and ask Data Guide about a published dataset.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Loopora Data"
+  },
+  "license": "UNLICENSED",
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}

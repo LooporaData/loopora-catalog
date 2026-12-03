@@ -1,0 +1,15 @@
+{
+  "name": "loopora-catalog",
+  "description": "Loopora catalog and Data Guide for Claude Code.",
+  "owner": {
+    "name": "LooporaData",
+    "url": "https://github.com/LooporaData"
+  },
+  "plugins": [
+    {
+      "name": "loopora-catalog",
+      "source": "./",
+      "description": "Search the Loopora catalog and ask Data Guide about a published dataset."
+    }
+  ]
+}
