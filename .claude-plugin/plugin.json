@@ -1,7 +1,7 @@
 {
   "name": "loopora-catalog",
   "displayName": "Loopora Catalog",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Search the Loopora catalog and ask Data Guide about a published dataset.",
   "author": {
     "name": "LooporaData",
@@ -9,5 +9,13 @@
   },
   "license": "UNLICENSED",
   "homepage": "https://github.com/LooporaData/loopora-catalog",
-  "repository": "https://github.com/LooporaData/loopora-catalog"
+  "repository": "https://github.com/LooporaData/loopora-catalog",
+  "userConfig": {
+    "mcp_url": {
+      "type": "string",
+      "title": "MCP server URL",
+      "description": "Portal MCP server URL.",
+      "default": "https://portal.platform.looporadata.ai/api/mcp"
+    }
+  }
 }

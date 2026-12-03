@@ -1,10 +1,8 @@
 # Loopora Catalog
 
-A signed-in user can search the published catalog and ask Data Guide from Claude, Grok Build, ChatGPT, Gemini, or Copilot. The assistant receives catalog metadata and Data Guide's answer. Registration, publishing, and access requests stay in the portal.
+Search the published Loopora catalog and ask Data Guide about a dataset from Claude, Grok Build, ChatGPT, Gemini, or Copilot. The assistant can look up listings, open a dataset, and ask what it contains. Registration, publishing, and access requests stay in the portal.
 
-The published server is `https://portal.platform.looporadata.ai/api/mcp`. Dev, dev2, and staging use the same path on that environment's portal host. Production does not serve this route yet. For a dev connector, use `https://portal.dev.platform.looporadata.ai/api/mcp`.
-
-Sign-in is OAuth. The token is issued for the MCP URL as its audience, and the portal rejects that token on every other route.
+The plugin connects to `https://portal.platform.looporadata.ai/api/mcp`. Sign-in is the Loopora account. The assistant receives catalog metadata and Data Guide's answer.
 
 ## Claude Code
 
@@ -13,22 +11,28 @@ claude plugin marketplace add LooporaData/loopora-catalog
 claude plugin install loopora-catalog@loopora-catalog
 ```
 
-The `@loopora-catalog` suffix is the marketplace name in `.claude-plugin/marketplace.json`. It is separate from the `looporadata` marketplace used by `claude-wcag-audit`.
+Enable the plugin and sign in when Claude asks.
 
 ## Claude on the web
 
-Add a custom connector with the MCP URL and sign in. This repository is not submitted to Anthropic's plugin directory.
+Add a custom connector for `https://portal.platform.looporadata.ai/api/mcp` and sign in.
 
 ## Grok Build
 
-Grok Build loads `plugin.json`, `mcp.json`, and `skills/`. A Grok chat user can also paste the MCP URL at grok.com/connectors → Custom. Use the pre-registered PKCE client, the Auth0 authorize and token URLs, and no client secret. The redirect is `https://grok.com/connectors-oauth-exchange-code/`.
+Grok Build loads `plugin.json`, `mcp.json`, and `skills/` from this repository. On grok.com, open Connectors, choose Custom, and enter:
+
+- MCP URL: `https://portal.platform.looporadata.ai/api/mcp`
+- Client id: the Loopora production CLI app
+- Authorize URL: the production Auth0 `/authorize` endpoint
+- Token URL: the production Auth0 `/oauth/token` endpoint
+- No client secret
+
+The redirect `https://grok.com/connectors-oauth-exchange-code/` is registered on that client.
 
 ## ChatGPT, Gemini, and Copilot
 
-Point them at the same MCP URL.
+Point them at `https://portal.platform.looporadata.ai/api/mcp` and sign in with OAuth.
 
-- ChatGPT: Plugins → add a custom MCP server, OAuth.
+- ChatGPT: Plugins, then add a custom MCP server.
 - Gemini: add a custom app by URL.
 - Gemini Enterprise and Microsoft 365 Copilot: an admin registers OAuth against the same URL. Gemini Enterprise's redirect is `https://vertexaisearch.cloud.google.com/oauth-redirect`.
-
-Client ID Metadata Documents stay off until Auth0 Rules are migrated to Actions.

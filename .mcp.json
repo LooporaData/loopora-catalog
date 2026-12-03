@@ -2,7 +2,7 @@
   "mcpServers": {
     "loopora": {
       "type": "http",
-      "url": "https://portal.platform.looporadata.ai/api/mcp"
+      "url": "${user_config.mcp_url}"
     }
   }
 }
