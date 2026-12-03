@@ -1,7 +1,7 @@
 {
   "name": "loopora-catalog",
   "description": "Search the Loopora catalog and ask Data Guide about a published dataset.",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "author": {
     "name": "Loopora Data"
   },

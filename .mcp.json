@@ -3,6 +3,7 @@
     "loopora": {
       "type": "http",
       "url": "${user_config.mcp_url}",
+      "timeout": 120000,
       "oauth": {
         "clientId": "1ZmZ3FHMCU8A0mk3amRtsqCMm1KNAsG3",
         "callbackPort": 9876,
