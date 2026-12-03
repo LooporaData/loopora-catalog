@@ -2,7 +2,11 @@
   "mcpServers": {
     "loopora": {
       "type": "http",
-      "url": "${user_config.mcp_url}"
+      "url": "${user_config.mcp_url}",
+      "oauth": {
+        "clientId": "1ZmZ3FHMCU8A0mk3amRtsqCMm1KNAsG3",
+        "callbackPort": 9876
+      }
     }
   }
 }
