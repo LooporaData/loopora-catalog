@@ -5,7 +5,8 @@
       "url": "${user_config.mcp_url}",
       "oauth": {
         "clientId": "1ZmZ3FHMCU8A0mk3amRtsqCMm1KNAsG3",
-        "callbackPort": 9876
+        "callbackPort": 9876,
+        "scopes": "openid email profile offline_access"
       }
     }
   }
