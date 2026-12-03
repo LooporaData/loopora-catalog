@@ -2,7 +2,7 @@
 
 Search the published Loopora catalog and ask Data Guide about a dataset from Claude, Grok Build, ChatGPT, Gemini, or Copilot. The assistant can look up listings, open a dataset, and ask what it contains. Registration, publishing, and access requests stay in the portal.
 
-The plugin connects to `https://portal.platform.looporadata.ai/api/mcp`. Sign-in is the Loopora account. The assistant receives catalog metadata and Data Guide's answer.
+The plugin connects to `https://portal.platform.looporadata.ai/api/mcp`. Sign in with your Loopora account.
 
 ## Claude Code
 
@@ -19,20 +19,16 @@ Add a custom connector for `https://portal.platform.looporadata.ai/api/mcp` and 
 
 ## Grok Build
 
-Grok Build loads `plugin.json`, `mcp.json`, and `skills/` from this repository. On grok.com, open Connectors, choose Custom, and enter:
+```bash
+grok plugin install LooporaData/loopora-catalog --trust
+```
 
-- MCP URL: `https://portal.platform.looporadata.ai/api/mcp`
-- Client id: the Loopora production CLI app
-- Authorize URL: the production Auth0 `/authorize` endpoint
-- Token URL: the production Auth0 `/oauth/token` endpoint
-- No client secret
-
-The redirect `https://grok.com/connectors-oauth-exchange-code/` is registered on that client.
+Sign in when Grok asks.
 
 ## ChatGPT, Gemini, and Copilot
 
-Point them at `https://portal.platform.looporadata.ai/api/mcp` and sign in with OAuth.
+Add `https://portal.platform.looporadata.ai/api/mcp` and sign in.
 
 - ChatGPT: Plugins, then add a custom MCP server.
 - Gemini: add a custom app by URL.
-- Gemini Enterprise and Microsoft 365 Copilot: an admin registers OAuth against the same URL. Gemini Enterprise's redirect is `https://vertexaisearch.cloud.google.com/oauth-redirect`.
+- Copilot: an admin adds the same URL.
