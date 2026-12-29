@@ -5,9 +5,9 @@
       "url": "${user_config.mcp_url}",
       "timeout": 120000,
       "oauth": {
-        "clientId": "1ZmZ3FHMCU8A0mk3amRtsqCMm1KNAsG3",
+        "clientId": "${user_config.oauth_client_id}",
         "callbackPort": 9876,
-        "scopes": "openid email profile offline_access"
+        "scopes": "${user_config.oauth_scopes}"
       }
     }
   }
