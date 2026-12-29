@@ -1,7 +1,7 @@
 {
   "name": "loopora-catalog",
   "displayName": "Loopora Catalog",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Search the Loopora catalog and ask Data Guide about a published dataset.",
   "author": {
     "name": "LooporaData",
@@ -16,6 +16,18 @@
       "title": "MCP server URL",
       "description": "Portal MCP server URL.",
       "default": "https://portal.platform.looporadata.ai/api/mcp"
+    },
+    "oauth_client_id": {
+      "type": "string",
+      "title": "OAuth client ID",
+      "description": "Sign-in app client for the portal at mcp_url. Production portal: the default. dev, dev2 and staging use their Cognito pool's -users-cli client (see README).",
+      "default": "1ZmZ3FHMCU8A0mk3amRtsqCMm1KNAsG3"
+    },
+    "oauth_scopes": {
+      "type": "string",
+      "title": "OAuth scopes",
+      "description": "Scopes to request. Cognito portals reject offline_access: use \"openid email profile\" with them.",
+      "default": "openid email profile offline_access"
     }
   }
 }
